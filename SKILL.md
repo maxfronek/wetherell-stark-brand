@@ -312,7 +312,7 @@ Every advertisement for property or services must include (confirm specifics wit
 - MLS-sourced listing data and photos: follow MLS attribution and usage rules; credit the listing brokerage when the listing isn't yours.
 - "Information deemed reliable but not guaranteed" style disclaimer on listing sheets with specs and prices.
 
-Place these in a consistent footer band — Switzer 6–7 pt, Grey or Taupe-on-Navy.
+Place these in a consistent footer band: Switzer 6–7 pt, Grey or Taupe-on-Navy.
 
 ---
 
