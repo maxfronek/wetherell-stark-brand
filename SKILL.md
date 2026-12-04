@@ -2,7 +2,7 @@
 name: wetherell-stark-brand
 description: Brand guidelines for Wetherell ✦ Stark, a luxury real estate team in Sun Valley and Ketchum, Idaho (brokered by RE/MAX Sun Valley). Covers logos, colors, fonts, layout, tables, brand voice and writing. Use whenever creating or writing anything for Wetherell ✦ Stark (PDFs, flyers, listing sheets, reports, social posts, presentations, email, letters, signage, web pages), or whenever the user asks for "our brand," "our colors," "our fonts," or the Wetherell ✦ Stark look.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Wetherell ✦ Stark Brand Guide
@@ -244,6 +244,14 @@ For reports, market analyses, proposals, guides and packets:
 - **Highlighted rows** use highlight green (`#E3F3E8`) with dark green text.
 - **Callout rows** (recommended price, adjusted value, totals that matter) can sit outside the table as their own rounded green row. Keep the gap close, about 4 to 6 pt, and keep the columns lined up with the table above.
 
+### Numbered steps
+
+For next steps, timelines and how-to lists in documents:
+
+- Give each step its own very light grey panel (`#F7F7F7`) with rounded corners (about 6 pt, matching tables) and a small gap (about 4 pt) between panels.
+- Set the number in Bagdoll Display, about 20 pt, in brand blue at 67% opacity, vertically centered in the panel.
+- Start each step with a short Switzer Semibold phrase, then the detail in regular body copy.
+
 ---
 
 ## 5. Photography
@@ -406,6 +414,12 @@ hr       { border: 0; border-top: 1px solid var(--theme-line-default); }
 h2, h3    { break-after: avoid; }
 h3 + p, h3 + ul > li:first-child { break-after: avoid; }  /* 2+ paragraphs after a subhead */
 tr, .table-wrap, .callout-row { break-inside: avoid; }
+
+/* Numbered steps */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps li { position: relative; background: #F7F7F7; border-radius: 6pt; padding: 7pt 8pt 7pt 35pt; margin-bottom: 4pt; break-inside: avoid; }
+ol.steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 50%; width: 35pt;
+                      transform: translateY(-50%); text-align: center; font: 400 20pt/1 var(--font-display); color: rgb(32 49 95 / 0.67); }
 
 /* Tables */
 .table-wrap { border: 1px solid var(--color-grey-100); border-radius: 6pt; overflow: hidden; }
