@@ -2,7 +2,7 @@
 name: wetherell-stark-brand
 description: Brand guidelines for Wetherell ✦ Stark, a luxury real estate team in Sun Valley and Ketchum, Idaho (brokered by RE/MAX Sun Valley). Covers logos, colors, fonts, layout, tables, brand voice and writing. Use whenever creating or writing anything for Wetherell ✦ Stark (PDFs, flyers, listing sheets, reports, social posts, presentations, email, letters, signage, web pages), or whenever the user asks for "our brand," "our colors," "our fonts," or the Wetherell ✦ Stark look.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Wetherell ✦ Stark Brand Guide
@@ -139,7 +139,7 @@ Three typefaces, each with one job.
 | **Body** | **Switzer** (variable; Light–Bold) | Clean, neutral sans | Body copy, descriptions, captions, UI |
 | **Label** | **Sweet Sans Pro** (Regular) | Engraved, refined caps | Labels, spec rows, status tags, buttons, small headers. ALL CAPS |
 
-Font files are **not included** in the public download. Look for them in `fonts/` or installed on the computer; otherwise ask the user to supply them, or use the fallbacks below.
+The star font is included in `fonts/Star/` (open license). The three brand fonts are **not included** in the public download. Look for them in `fonts/` or installed on the computer; otherwise ask the user to supply them, or use the fallbacks below.
 
 - **Bagdoll Display:** https://befonts.com/bagdoll-display-font.html
 - **Switzer:** https://www.fontshare.com/fonts/switzer
@@ -223,7 +223,9 @@ For reports, market analyses, proposals, guides and packets:
 - **Paper:** white page, so tables and faded tan rows stay clean.
 - **Body copy:** Grey 600 or Grey 500 at 150% line height. Never brand blue. Headlines stay navy.
 - **Let sections breathe.** Each section should own its area. Leave about 0.5 in above a subsection heading and 0.2 in between a heading, its copy and its table. Adding a page is better than crowding one.
-- **Never start a new section at the end of a page.** Start it at the top of the next page. The same goes for subsections: a heading needs its opening copy and its table (or at least two list items) on the same page.
+- **Never start a new section at the end of a page.** Start it at the top of the next page. A section may start partway down a page only if all of it fits there.
+- **Subheads can cross pages.** Let subsections flow on from one page to the next within a section. Don't force each one onto a new page.
+- **Never leave a subhead at the very end of a page.** At least 2 paragraphs (or 2 list items) must show after it on the same page. If they don't fit, move the subhead to the next page.
 - **Don't split a table across pages** unless it's longer than a full page. If it must split, repeat the header row.
 
 **Footers**
@@ -292,7 +294,9 @@ Never invent a client story, quote or result. Use real ones the user provides.
 ### Writing the name
 
 - Always put the four-pointed star between the names: **Wetherell ✦ Stark**. **Never a plus sign**, and never "&" or "and".
-- If the chosen font doesn't include the star, use a bullet point: **Wetherell•Stark**. Bagdoll Display, Switzer and Sweet Sans Pro don't include ✦, so text set in the brand fonts uses the bullet.
+- Bagdoll Display, Switzer and Sweet Sans Pro don't include ✦, so borrow it from the bundled star font: `fonts/Star/BrandStar-Regular.ttf` (or `.woff2`). Set only the star in it, at about 72% of the text size and raised slightly so it sits centered.
+- If that font can't be used, any installed font that includes ✦ works, such as Zapf Dingbats, Arial Unicode MS or Noto Sans Symbols 2. Regular Arial, Helvetica and Inter don't include it.
+- Only where no star is possible at all, use a bullet point: **Wetherell•Stark**.
 - The typed name is for running text only. It never replaces the logo.
 
 ### Details
@@ -341,6 +345,7 @@ Paste this when building a PDF, flyer, or page from HTML/CSS:
 @font-face { font-family: "Bagdoll Display"; src: local("Bagdoll Display"), local("BagdollDisplay-Regular"), url("fonts/Bagdoll/bagdolldisplay-regular.woff2") format("woff2"); }
 @font-face { font-family: "Switzer"; src: url("fonts/Switzer/Switzer-Variable.woff2") format("woff2"); font-weight: 100 900; }
 @font-face { font-family: "Sweet Sans Pro"; src: local("Sweet Sans Pro"), local("SweetSansPro-Regular"), url("fonts/Sweet Sans/sweet-sans-pro-regular.woff2") format("woff2"); }
+@font-face { font-family: "Brand Star"; src: url("fonts/Star/BrandStar-Regular.woff2") format("woff2"); }
 
 :root {
   /* Core */
@@ -391,10 +396,15 @@ h1, h2, h3 { color: var(--theme-content-heading); font-family: var(--font-displa
            font-size: 0.75rem; color: var(--theme-content-accent); }
 hr       { border: 0; border-top: 1px solid var(--theme-line-default); }
 
+/* Wetherell <span class="star">✦</span> Stark */
+.star { font-family: "Brand Star"; font-size: 0.72em; line-height: 0; letter-spacing: 0; position: relative; top: -0.1em; }
+
 /* Documents */
 .document { background: var(--color-white); }
-.document section { break-before: page; }
+/* Keep sections whole where they fit; subsections flow across pages */
+.document h2 { break-before: page; }
 h2, h3    { break-after: avoid; }
+h3 + p, h3 + ul > li:first-child { break-after: avoid; }  /* 2+ paragraphs after a subhead */
 tr, .table-wrap, .callout-row { break-inside: avoid; }
 
 /* Tables */
@@ -420,9 +430,9 @@ Before delivering anything branded, confirm:
 - [ ] Brand fonts checked, and the user prompted to install any that are missing
 - [ ] Official logo file used (not typed text), correct color for background, clear space respected
 - [ ] No italics
-- [ ] Name written Wetherell ✦ Stark (or Wetherell•Stark), never with a plus sign
+- [ ] Name written Wetherell ✦ Stark, using the bundled star font; never with a plus sign
 - [ ] Document body copy is grey, at 150% line height
-- [ ] No section starts at the end of a page; no heading is stranded; sections have room
+- [ ] No section starts at the end of a page; every subhead has at least 2 paragraphs after it on its page; sections have room
 - [ ] Tables: rounded, grey header in Sweet Sans caps, faded tan rows, numbers right-aligned, green highlights only
 - [ ] Only palette colors; gold used as a small accent only
 - [ ] Display = Bagdoll, body = Switzer, labels = Sweet Sans caps (or listed fallbacks)
@@ -442,7 +452,8 @@ SKILL.md                     this guide
 logos/SVG/                   WS primary, monogram, stamp × blue/white/taupe/black
 logos/WebP/                  same, for screens
 logos/remax-sun-valley/      RE/MAX Sun Valley color/black/white (SVG + PNG)
-fonts/                       not in the public download; add your own copies (see §3)
+fonts/Star/                  star symbol for the typed name (open license)
+fonts/                       add your own copies of the brand fonts here (see §3)
 ```
 
 Open items to confirm with the designer: logo minimum sizes and clear-space measurement, Pantone matches, closer Bagdoll substitute for Canva/Docs, official tagline, and photography library location.
